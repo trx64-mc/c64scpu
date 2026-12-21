@@ -1,0 +1,682 @@
+schema = 1
+
+[[source]]
+id = "chipsets/chipset-c64"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/chipsets/chipset-c64/variants/c64scpu/c64_bus_arbiter.v"
+to = "cores/c64scpu/c64_bus_arbiter_c64scpu.v"
+sha256 = "c3644b4b62ee40793f55299ef4b72cc93dd006f2f64012e70ca0552cb42e06fe"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/chipsets/chipset-c64/variants/c64scpu/c64_core.v"
+to = "cores/c64scpu/c64_core_c64scpu.v"
+sha256 = "9f95381103abb2d5fa01f13576a62b536d90aabe4324d92b34d116bfa387fbaf"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/chipsets/chipset-c64/variants/c64scpu/c64_mem.v"
+to = "cores/c64scpu/c64_mem_c64scpu.v"
+sha256 = "59c8a82021fdd4e65f63de711ec01bcdb7d9dc83d545c0539598bbe515829794"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/chipsets/chipset-c64/variants/c64scpu/c64_top.v"
+to = "cores/c64scpu/c64_top_c64scpu.v"
+sha256 = "e4aaef4df753f5172ce398db8bb2db6c88bcae6f6f75bf17bb0795673c48dbad"
+mode = "100644"
+
+[[source]]
+id = "cpus/cpu-65816-s816"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/cpus/cpu-65816-s816/s816_addrgen.vhd"
+to = "cores/c64scpu/cpu/s816_addrgen.vhd"
+sha256 = "62baa5bd9194d0f9920d1cf64801dc03d4b908b7071c6bb250bcaed5596f5828"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-65816-s816/s816_addsubbcd.vhd"
+to = "cores/c64scpu/cpu/s816_addsubbcd.vhd"
+sha256 = "2a3adf9d836f7ee42d3195427c22865d92db895165f96ccca5cba5c2c6d35451"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-65816-s816/s816_alu.vhd"
+to = "cores/c64scpu/cpu/s816_alu.vhd"
+sha256 = "bd245fcd9ab434c1438c1a7c7696f173d4e2cc033a0c0beedf31d9fafc9af908"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-65816-s816/s816_bcdadder.vhd"
+to = "cores/c64scpu/cpu/s816_bcdadder.vhd"
+sha256 = "e0fae9e9f7a3f65040fa5d233cce659555427aff27df4c38ed6235c2bd5f1391"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-65816-s816/s816_cpu.vhd"
+to = "cores/c64scpu/cpu/s816_cpu.vhd"
+sha256 = "e7d98a7cc2f89c76f430aa70b9a5c53d4d095af6d8ec2f0f42e6fe371933da42"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-65816-s816/s816_mcode.vhd"
+to = "cores/c64scpu/cpu/s816_mcode.vhd"
+sha256 = "f8d65366dc8501655c83b3b46f39675495874894c1c31b8b22eae29c0c6662e8"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-65816-s816/s816_pkg.vhd"
+to = "cores/c64scpu/cpu/s816_pkg.vhd"
+sha256 = "f212dcaccfb56f0baf5c58ab14af9df607134b5fd271908ca5a9c9dfc9e53b98"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/cpus/cpu-65816-s816/cpu65816_c64scpu.v"
+to = "cores/c64scpu/cpu65816_c64scpu.v"
+sha256 = "e1afb0dfd7e4f487ccbe37b7d124cdd5dc4c4cc3ebf7ee3a5f7a27959b26d5c3"
+mode = "100644"
+
+[[source]]
+id = "host-platform/av-port"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/host-platform/av-port/variants/c64scpu/avid_pins.xdc"
+to = "cores/c64scpu/mono/avid_pins.xdc"
+sha256 = "8e8bdb956522ee0cb58c51cd717823eb223bbd7833168d6ae0461dd0e2d820fe"
+mode = "100644"
+
+[[source]]
+id = "host-platform/large-core-host"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/c64scpu-fork/cache_cfg_pkg.vhd"
+to = "cores/c64scpu/mono/cache_cfg_pkg.vhd"
+sha256 = "623a8dee20ebcd6f1d6358cba94c2693081feb987ab53c76e0ab7dcb3eacdf97"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/app_i2c.v"
+to = "cores/c64scpu/mono/host/app_i2c.v"
+sha256 = "505afb25cf9d0824d61dce57192dd38a3b24cbb1a1df09eb97749b20144ffb7e"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/app_input.v"
+to = "cores/c64scpu/mono/host/app_input.v"
+sha256 = "1a2728b74605c52ed1497f11707268b378c55dbcee03a90c9184b4e621c51d06"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/av_rgb.v"
+to = "cores/c64scpu/mono/host/av_rgb.v"
+sha256 = "429e46a4f436bad774273620fdd3ad4c56f2c1a007f8be433d015e90b2d6bd5a"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/bling_io.v"
+to = "cores/c64scpu/mono/host/bling_io.v"
+sha256 = "eba3d176bdb815ed0e996c74f4ddc685ca8f55a5a3f5e472f0f26f081b3e5ead"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/bling_keyboard.v"
+to = "cores/c64scpu/mono/host/bling_keyboard.v"
+sha256 = "afe37d0ac7b18313cf40d1e3ec5c5889bd63b775f3410104f72d01379a472ee4"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/bootrom_pkg.vhd"
+to = "cores/c64scpu/mono/host/bootrom_pkg.vhd"
+sha256 = "23af547c23e6bfdceda087c3f48fecf800be3b485dfb4701e706a3219a9ebd33"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/c64scpu/c64_text.v"
+to = "cores/c64scpu/mono/host/c64_text.v"
+sha256 = "cd9eb181c0e08876ed083f4706cd7832d054ba6ad1682f8e063248efccb95c59"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/c64u_keyboard.v"
+to = "cores/c64scpu/mono/host/c64u_keyboard.v"
+sha256 = "1e8d852d2ba4bc78be537b87b064dbed0713047317397ecdbf9210d5f29e5a9c"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/cache_cfg_pkg.vhd"
+to = "cores/c64scpu/mono/host/cache_cfg_pkg.vhd"
+sha256 = "67a1cf45d1d470533ffa3534d001c92142c36011919759d2c5cbbdbdcb3978e9"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/cal_seq.v"
+to = "cores/c64scpu/mono/host/cal_seq.v"
+sha256 = "c007f73250cd72b6850d894222d0891a62026883a5adead472fdb9026bc62236"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/cart_fill.v"
+to = "cores/c64scpu/mono/host/cart_fill.v"
+sha256 = "234c00a1e1e1e07312682477ab5afea643bc533e2ff6fcd97204d9aa645f201d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/case_leds.v"
+to = "cores/c64scpu/mono/host/case_leds.v"
+sha256 = "22b0d1a93de85f2e23c0b3e5617790cb25cb42dea46575e161fecc7cbcebccba"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/c64scpu/cdce_mode.v"
+to = "cores/c64scpu/mono/host/cdce_mode.v"
+sha256 = "7d2150a9259ef45ea23815bf5d001a7c0c1bf0167a9b20c01c22be8846d69369"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/con_ring.v"
+to = "cores/c64scpu/mono/host/con_ring.v"
+sha256 = "64140e6e8d80a39f4bfaaaa767aa611987a495ccd8b8a5fa7559915269dcd4b3"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ddr2_ctrl.v"
+to = "cores/c64scpu/mono/host/ddr2_ctrl.v"
+sha256 = "96814a264252bbd07cf2dec49b0b75f520907af2634877ee090160d0af51acad"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ddr2_lean.v"
+to = "cores/c64scpu/mono/host/ddr2_lean.v"
+sha256 = "c58e7384237ccb9176aa84f06a2bf86a0ed2bf34f8e3640b546bdad5a9a64b87"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ddr2_pins.xdc"
+to = "cores/c64scpu/mono/host/ddr2_pins.xdc"
+sha256 = "fe8a80feaaf6349cfcfdbb7e83547a1f07ecf922d25d9af7916515525546a691"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ddr2_port.v"
+to = "cores/c64scpu/mono/host/ddr2_port.v"
+sha256 = "470bf676b4fe289cb9c4f7f651347d1f17b46a15b1a7ec6cd40a94f2289916fb"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/dfx_decouple.v"
+to = "cores/c64scpu/mono/host/dfx_decouple.v"
+sha256 = "a41ee63ac2564793e0a5ed4d0c358dc8c1b1745d37128f50b6b6759f3a4fbda9"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/esp_ctl.v"
+to = "cores/c64scpu/mono/host/esp_ctl.v"
+sha256 = "e57b38bcf8c61a9c27fd2be1bd432cf0db8008218a737811c0bcc68ffe88b562"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/flash_gate.vhd"
+to = "cores/c64scpu/mono/host/flash_gate.vhd"
+sha256 = "8e116d2031628c6610f268394d8ac33541f0a8a1c3d2b791798072080c685490"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/gideon_vhdl.tcl"
+to = "cores/c64scpu/mono/host/gideon_vhdl.tcl"
+sha256 = "1ca451ab716e70bf6e4eb12950078b73813c9c943f1ca4734cfebf3d3ea60134"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/c128/hdmi_enc/audio_clock_regeneration_packet.sv"
+to = "cores/c64scpu/mono/host/hdmi_enc/audio_clock_regeneration_packet.sv"
+sha256 = "abdaba207f26b5cd615786aa3dd125824bd28b0b26179a859362172381ee373f"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/c128/hdmi_enc/auxiliary_video_information_info_frame.sv"
+to = "cores/c64scpu/mono/host/hdmi_enc/auxiliary_video_information_info_frame.sv"
+sha256 = "a9e512fba325eb90ebeaccad3ccf7c2590c22ec767825440727b0db22ce25437"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/c64scpu/hdmi_enc/hdmi.v"
+to = "cores/c64scpu/mono/host/hdmi_enc/hdmi.v"
+sha256 = "cab85ab3009297e8389539cebe573f0da41663da7804c86f98c195c22b3725a0"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/c128/hdmi_enc/packet_assembler.sv"
+to = "cores/c64scpu/mono/host/hdmi_enc/packet_assembler.sv"
+sha256 = "ae22a7e44edc13c68f6aab2878c192c9edd581900b5588867e5b4c4d6310bd96"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/c128/hdmi_enc/packet_picker.sv"
+to = "cores/c64scpu/mono/host/hdmi_enc/packet_picker.sv"
+sha256 = "5b4164fc1e0a8502a3f855aa2d5b71e1f47235c32590876f615a40a14f509176"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/c128/hdmi_enc/tmds_channel.sv"
+to = "cores/c64scpu/mono/host/hdmi_enc/tmds_channel.sv"
+sha256 = "695249264de0319c7a07959df44515b96fd2ae42b4543f35342f309cde7cf11a"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/c64scpu/hdmi_out.v"
+to = "cores/c64scpu/mono/host/hdmi_out.v"
+sha256 = "532b17e1fffc8d3450772625c2caa3126b6dcdeedf8bc85411d31c2b7c08d7bf"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/c64scpu/hdmi_timing.v"
+to = "cores/c64scpu/mono/host/hdmi_timing.v"
+sha256 = "bc8f99bdd4b6827501ea736d47e7e253c3ef16def5ce29fdda4018731b233d2a"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/i2s_out.v"
+to = "cores/c64scpu/mono/host/i2s_out.v"
+sha256 = "a4e956a4c64ea7388944879b624320167744eb02ecb1fb7c8f69734a0e7f19bc"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/jtag_dbg.v"
+to = "cores/c64scpu/mono/host/jtag_dbg.v"
+sha256 = "5562d6d760c1db985049915cb1b43ba89b0fba37e2eef8da7f81860d7c0870e9"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/mem/ovl_font12.mem"
+to = "cores/c64scpu/mono/host/mem/ovl_font12.mem"
+sha256 = "a2e0a48430d58b6cd9b1af6e2095c83a5a2406c4d0516027faecfca052a2e3d4"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/mem/ovl_font8.mem"
+to = "cores/c64scpu/mono/host/mem/ovl_font8.mem"
+sha256 = "73dd4f5861066a09dbdb1c7dc80ce8e5667374aac1e38ed6712ce144fd537aa4"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/mode_ctl.v"
+to = "cores/c64scpu/mono/host/mode_ctl.v"
+sha256 = "c4de6fd49be113c941fa5a3685f42e0dcc5cd307de557ba81b16daf0c0a3ca6d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/c64scpu/mode_req.v"
+to = "cores/c64scpu/mono/host/mode_req.v"
+sha256 = "4224a203e13b7558ee2ffb04ecae4353a23101f4728abf6718bc8799f7511e69"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/c64scpu/overlay.v"
+to = "cores/c64scpu/mono/host/overlay.v"
+sha256 = "434c875d2349432f6420686b60e85c407b49aba9023e2b7e10efbf1766a260ae"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/pal_ram.v"
+to = "cores/c64scpu/mono/host/pal_ram.v"
+sha256 = "edfad4b74fb88e9c122f74d2359b11e69ca56a50e6ad6c956744656b6e1a37bd"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/pins.xdc"
+to = "cores/c64scpu/mono/host/pins.xdc"
+sha256 = "4285a41fb9db6ab860be263191ba739110a3cf20e22a16496595c2aa7957632f"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/pix_layer.v"
+to = "cores/c64scpu/mono/host/pix_layer.v"
+sha256 = "8a6bd970465bdac750580fda1e0e9229c6748e00569881c0d01fbf26e72c5ab9"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/pktport_host.v"
+to = "cores/c64scpu/mono/host/pktport_host.v"
+sha256 = "1992075a38a2f9641193fcfa67cc8d104e9df46955d24a6fe783d70312535809"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/portlock_clk.v"
+to = "cores/c64scpu/mono/host/portlock_clk.v"
+sha256 = "9557a50c17396c6f9ae13413486ad33ff042e9ee558107f2d1e4e0e973ae7ba8"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/pseudo_dpram_8x32_x7.vhd"
+to = "cores/c64scpu/mono/host/pseudo_dpram_8x32_x7.vhd"
+sha256 = "dcd5b331c2c0928a24750e90a370a973f9d7a52410693286ca9da3c61b7201c1"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/reu_ddr_map.v"
+to = "cores/c64scpu/mono/host/reu_ddr_map.v"
+sha256 = "79086cfb382b6cdb5242f674b4ad65ae072ebe446a5380cb4d32af68e0c029bf"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/rv_dbg.v"
+to = "cores/c64scpu/mono/host/rv_dbg.v"
+sha256 = "32579aa9737ea91b8bee0b72004a25b5d157701ccf98895d435c65861d07e5f5"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/rv_dcache.vhd"
+to = "cores/c64scpu/mono/host/rv_dcache.vhd"
+sha256 = "a1cdb64201875efe2f02c434002e6e0bf461706fb0fbf8d9cd49a488dc1b376d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/rv_icache.vhd"
+to = "cores/c64scpu/mono/host/rv_icache.vhd"
+sha256 = "6bdb07d1de94fa277d5a9a814c0f8718075ff06b816a49a347e97c49170d631e"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/rvlite_wrapper_dc.vhd"
+to = "cores/c64scpu/mono/host/rvlite_wrapper_dc.vhd"
+sha256 = "28012962994c96b5426fe792929eb64468cd8990b183573dd0d49f35f215f3d9"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/scpu_hdmi_modes.vh"
+to = "cores/c64scpu/mono/host/scpu_hdmi_modes.vh"
+sha256 = "49f11c391d5c1b62c2d00e128b424a7d5b6a3cd07b290623c871fad6609baf73"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/c64scpu/top.v"
+to = "cores/c64scpu/mono/host/top.v"
+sha256 = "46ff8c2b697ed0979e3ba22de1d2a5ac84037b2b299b0aa60c2cb378d4f0eb7b"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/trx_gain.v"
+to = "cores/c64scpu/mono/host/trx_gain.v"
+sha256 = "fcd5d2eb97271b07cd1f69459ac0d71cbfab026778e744644537b7e093fde497"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/trx_tone.v"
+to = "cores/c64scpu/mono/host/trx_tone.v"
+sha256 = "c705f7e9bf822a32804c871d649016b72d93aaab998b9aa980b423861b81121a"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/uci_unit.vhd"
+to = "cores/c64scpu/mono/host/uci_unit.vhd"
+sha256 = "705179702e4be82a2d0235d6c9cb1706f79dedadcdbab760fd7c1219e697fc2a"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ui_buttons.v"
+to = "cores/c64scpu/mono/host/ui_buttons.v"
+sha256 = "c275c19ecf8826bce31eb0a7e4cddd49ef3b7b4fc2124d188a1ef5055217bb03"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/ultimate_sys.vhd"
+to = "cores/c64scpu/mono/host/ultimate_sys.vhd"
+sha256 = "677c80f22174fa511322cb6657d806756ef0dd869930b0fef79963c00bd35a57"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/usb_dpram.vhd"
+to = "cores/c64scpu/mono/host/usb_dpram.vhd"
+sha256 = "a82bd587f45786ffffdc016840d1b388e74f1d5ad663d0d91f5d1089b4c37af0"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/usb_phy.v"
+to = "cores/c64scpu/mono/host/usb_phy.v"
+sha256 = "edf86e3ce3ad9783da85f123a61ba31a3a3ba59403c67a730522e5c3bbf26a82"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/usb_pins.xdc"
+to = "cores/c64scpu/mono/host/usb_pins.xdc"
+sha256 = "a54bef36e0616d4a55b58e5838c1d909aca4e0110cead44879c516c1bd3a99e2"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/c64scpu/vic_scaler.v"
+to = "cores/c64scpu/mono/host/vic_scaler.v"
+sha256 = "7e18283578cf9a742e8f8179ed3c69a351b511fff7c406315fbc70a80aaad2fd"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/host-platform/large-core-host/variants/c64scpu-fork/top.v"
+to = "cores/c64scpu/mono/top.v"
+sha256 = "0775d7671613c5900ec7849d2c38184683902d7d57a933758e27f3d858961605"
+mode = "100644"
+
+[[source]]
+id = "reference-machines/c64scpu"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/PROVENANCE.md"
+to = "cores/c64scpu/PROVENANCE.md"
+sha256 = "bfd666897f0a3ebd9fc64627dc85928ae5a8a37c46987a35c18d67f73ae54775"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/c64_core_ooc.xdc"
+to = "cores/c64scpu/c64_core_ooc.xdc"
+sha256 = "2a9074f49c76abe2af671fe8103e5475ead2c0182ff8b5c9426551cd43ccf005"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/c64scpu_chr.v"
+to = "cores/c64scpu/c64scpu_chr.v"
+sha256 = "f898aa21c43ceb63577ef6541f9fe6dfe8fe6c6fa627e41cda1c543bc987cfc0"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/c64scpu_ddrx.v"
+to = "cores/c64scpu/c64scpu_ddrx.v"
+sha256 = "4c5a7540950d453c7469baf9b59fb6a190713070dcef76d512524b1708750499"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/c64scpu_joyswap.v"
+to = "cores/c64scpu/c64scpu_joyswap.v"
+sha256 = "ba2e0f61d43ed1161ffc8f8a12fd877e2cab58cc5cfdd30001141f64f6196bab"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/c64scpu_ramd.v"
+to = "cores/c64scpu/c64scpu_ramd.v"
+sha256 = "97036e3437b3888f29c1ee15623b08da7a140be4475a4555c78b09bd02e02f8e"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/c64scpu_regs.v"
+to = "cores/c64scpu/c64scpu_regs.v"
+sha256 = "1b0bf08a845095e086652b08ee09f61f1f70717b5674b23de147b79bc315a0e8"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/c64scpu_romc.v"
+to = "cores/c64scpu/c64scpu_romc.v"
+sha256 = "e045d12a736af87bfae96287458b3c5cfb3bedf0e6cad47f572af6206a4468a3"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/core_sources.tcl"
+to = "cores/c64scpu/core_sources.tcl"
+sha256 = "6dd47deab839e51b3b2c4829c012ac586a72da81a95b4a688edd89cf98f9d87c"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/layer2_c64scpu.v"
+to = "cores/c64scpu/layer2_c64scpu.v"
+sha256 = "d5ebb176c3424d18f79d78eada66dd5dedd168c19432534ba9abc6e60b05c111"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/mono/build_mono.tcl"
+to = "cores/c64scpu/mono/build_mono.tcl"
+sha256 = "016d49225d7fcbe871441496abacd3169b29163aeba3ed87153b66c50d676689"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/mono/c64scpu_avout.v"
+to = "cores/c64scpu/mono/c64scpu_avout.v"
+sha256 = "1cb82e600c979272655728bcdb5b7aab034fb1bf55a4d04e50476f8ef02c8d45"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/mono/stubs/con_ring_stub.v"
+to = "cores/c64scpu/mono/stubs/con_ring_stub.v"
+sha256 = "99783b3ad477e7950f7245fccc54e9e660832e6bafd5e7bc74b2bae66691141d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/mono/stubs/overlay_stub.v"
+to = "cores/c64scpu/mono/stubs/overlay_stub.v"
+sha256 = "2adb11d98742f48e4920ba3911ef3473eb6f00a9b5a50a43b3d8f84ad2f8d8d3"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/mono/top.v.diff"
+to = "cores/c64scpu/mono/top.v.diff"
+sha256 = "1cdf995f9162c6a289e1ac9832fd420148d221d851547da8a079083ef48a5216"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/scpu_cache.v"
+to = "cores/c64scpu/scpu_cache.v"
+sha256 = "f01b58fa99b44c35331c886ff4581e41aeff3a99b718bfe9d8cbd595758c6d29"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/scpu_cfgtab.txt"
+to = "cores/c64scpu/scpu_cfgtab.txt"
+sha256 = "f568013f66664fe5ce392a8e663ceb700c6599c6e0f6df3064b9ada60120a2cb"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/scpu_cfgtab.v"
+to = "cores/c64scpu/scpu_cfgtab.v"
+sha256 = "5ff28ad82bf4bcc9e27dcbc4cebb35c7d2022e707d363c31d955402535e321e7"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/scpu_mem.v"
+to = "cores/c64scpu/scpu_mem.v"
+sha256 = "f96640fe1fe9674ec30ec79b23910d6b0a72b0e4980da7a509c6a0fb336c5b77"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/c64scpu/scpu_pport.v"
+to = "cores/c64scpu/scpu_pport.v"
+sha256 = "1bc05f5c35bc5367c6180ae2e6d51b21d74a97f95ac7d145d605fa8ce9b6b823"
+mode = "100644"
+
+[[source]]
+id = "reference-machines/ddt-mandelbrot"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/gtp_pins.xdc"
+to = "cores/c64scpu/mono/host/gtp_pins.xdc"
+sha256 = "15c16bfc09b3312791c94c1538b62c471a3f7958920dc3ebafd0925eaff7edba"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_enc/LICENSE-APACHE"
+to = "cores/c64scpu/mono/host/hdmi_enc/LICENSE-APACHE"
+sha256 = "7c6c1ea9fbe1f376e2fc1ff4b0e5fe3f9896dd41f9fff101b7e69994a55f0d56"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_enc/LICENSE-MIT"
+to = "cores/c64scpu/mono/host/hdmi_enc/LICENSE-MIT"
+sha256 = "b39d2287911147fbe58a5a288aa0f2a38b4459575e168551c2a3e3853e01536d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/hdmi_gtp.v"
+to = "cores/c64scpu/mono/host/hdmi_gtp.v"
+sha256 = "d651cc7d8c165b14bf7767b19e3eee942b180bddf01df0c9f2f090bf20bdda0c"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/reference-machines/ddt-mandelbrot/mono/host/tmds_rep.v"
+to = "cores/c64scpu/mono/host/tmds_rep.v"
+sha256 = "e03eb52fc0bb63b5d80b1163e2ef1b9c6367ba2ce1dc3c3bec5cb70edfa12eed"
+mode = "100644"
+
+[[source]]
+id = "sound-chips/sound-redip-sid"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/sound-chips/sound-redip-sid/variants/c64scpu/c64_redip_sid.v"
+to = "cores/c64scpu/c64scpu_redip_sid.v"
+sha256 = "85eb4ead79cbea4f54533a166e023d21e854b40c394858aad31e9ab2c196c25d"
+mode = "100644"
+
+[[source.file]]
+from = "blocks/sound-chips/sound-redip-sid/variants/c64scpu/sid_api.sv"
+to = "cores/c64scpu/c64scpu_sid_api.sv"
+sha256 = "9afe1a4c3e58ab95919f5416649a62b256f74b5fca1e8883f57c0e3885dde6bc"
+mode = "100644"
+
+[[source]]
+id = "trx-services/dma-window"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/trx-services/dma-window/variants/c64scpu/dma_win.v"
+to = "cores/c64scpu/dma_win_c64scpu.v"
+sha256 = "d0e434d0f0fa4b42e86e015af5d53ebb50e015f198f23441266ac708502214a7"
+mode = "100644"
+
+[[source]]
+id = "video-chips/video-vicii-kawari"
+release = "kit-0.1.0"
+repository = "trx64-mc/sdk-foundation"
+commit = "082106aa073d8b38099ebea94d0d2959673d7310"
+archive_sha256 = "26c3f783da602fef5f16856bac67f8845cb503f728f284d5d81d8024e1f21096"
+
+[[source.file]]
+from = "blocks/video-chips/video-vicii-kawari/variants/c64scpu/hdl/vicii.v"
+to = "cores/c64scpu/vicii_c64scpu.v"
+sha256 = "410bbe7fdcbb269f02bb10829da4f856f1f1a4431a263ce80ed2b2780c46575b"
+mode = "100644"
