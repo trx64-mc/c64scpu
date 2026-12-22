@@ -85,15 +85,15 @@ set g_files {
   $gdir/proc_core.vhd
   $gdir/cpu6502.vhd
   $gdir/via6522.vhd
-  $gdir/cia_pkg.vhd
-  $gdir/cia_timer.vhd
-  $gdir/tl_string_util_pkg.vhd
-  $gdir/cia_registers.vhd
+  ../cores/common/cbm_drive/cia_pkg.vhd
+  ../cores/common/cbm_drive/cia_timer.vhd
+  ../cores/common/cbm_drive/tl_string_util_pkg.vhd
+  ../cores/common/cbm_drive/cia_registers.vhd
   $gdir/sync_fifo.vhd
-  $gdir/stepper.vhd
+  ../cores/common/cbm_drive/stepper.vhd
   $gdir/mem_bus_pkg.vhd
-  $gdir/wd177x.vhd
-  $gdir/mm_drive_cpu.vhd
+  ../cores/common/cbm_drive/wd177x.vhd
+  ../cores/common/cbm_drive/mm_drive_cpu.vhd
   $gdir/noise_generator.vhd
   $gdir/floppy_stream.vhd
   $gdir/pseudo_dpram_8x32.vhd
@@ -103,10 +103,10 @@ set g_files {
   $gdir/floppy.vhd
   $gdir/floppy_sound.vhd
   $gdir/c1541_pkg.vhd
-  $gdir/drive_registers.vhd
+  ../cores/common/cbm_drive/drive_registers.vhd
   $gdir/mem_bus_arbiter_pri.vhd
   $gdir/mem_to_mem32.vhd
-  $gdir/mm_drive.vhd
+  ../cores/common/cbm_drive/mm_drive.vhd
   $gdir/bin2gcr.vhd
   $gdir/gcr2bin.vhd
   $gdir/gcr_codec.vhd
@@ -122,7 +122,7 @@ set g_files {
   $gdir/synchronizer_gzw.vhd
   $gdir/io_bus_bridge2.vhd
 }
-lappend g_files $gdir/c64u_pseudo_dpram_8x32_x7.vhd $gdir/c64u_drive_mem.vhd $gdir/uci_unit_c64u.vhd $gdir/c64u_l2.vhd
+lappend g_files $gdir/c64u_pseudo_dpram_8x32_x7.vhd ../cores/common/drive_mem.vhd $gdir/uci_unit_c64u.vhd $gdir/c64u_l2.vhd ../cores/common/cbm_drive/cbm_drive_l2.vhd
 set l2_v [list $c64scpu/layer2_c64scpu.v ../cores/c1541/drive_leds_map.v $c64u/c64u_io.v $c64u/c64u_sys.v $c64u/cart_fill_c64u.v \
   $c64u/dma_win_c64u.v $c64u/iec_bus_c64u.v $c64u/sid_sock_audio_c64u.v $c64scpu/dma_win_c64scpu.v $c64scpu/c64scpu_ddrx.v $c64scpu/c64scpu_regs.v $c64scpu/c64scpu_joyswap.v \
   ../cores/c64u/pot_port.v]

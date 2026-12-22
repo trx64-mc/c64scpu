@@ -16,6 +16,7 @@ module layer2_c64scpu #(
     output wire IEC_CLOCK_O,
     input  wire IEC_DATA_I,
     output wire IEC_DATA_O,
+    output wire IEC_RESET_O,
     output wire SLOT_ADDRDIR,
     output wire SLOT_ADDROEn,
     output wire SLOT_BA,
@@ -476,12 +477,18 @@ module layer2_c64scpu #(
         .port_atn_o(IEC_ATN_O), .port_clk_o(IEC_CLOCK_O), .port_data_o(IEC_DATA_O)
     );
 
-    // ---- the drive (Gideon's mm_drive: a 1541 or a 1581 as the app selects) at 0x10020000 -----------------------------------
+    // ---- the drive (Gideon's mm_drive: a 1541, a 1571 or a 1581 as the app selects, T332) at 0x10020000 -----------------------------------
     // One drive (Alex, 2026-10-17, translated: "Let drive B go .. 1541 and 1581 work, just as one drive each"): no drive B,
     // no CAPAB_DRIVE_1541_2, so the app creates no second drive; the drive talks to the drv_* port directly, as in trx64.
     wire  [2:0] drva_leds_n;
     wire        drv_halt = drv_halt_s[1];
-    c64u_drive_l2 #(
+    // T332 D4: a real drive on the port resets with the machine
+    wire        machine_rst, drv_rst_n;
+    iec_reset iec_rst (
+        .clk(sys_clk), .machine_rst(machine_rst), .cpu_clk(cpu_clk), .port_off(iec_port_off), .port_reset_o(IEC_RESET_O),
+        .bus_rst_n_i(iec_rst_n_cpu), .drv_rst_n_o(drv_rst_n)
+    );
+    cbm_drive_l2 #(
         .g_cpu_tag(8'h01), .g_floppy_tag(8'h02), .g_disk_tag(8'h03), .g_audio_tag(8'h04),
         .g_audio_base(28'h0EC0000), .g_ram_base(28'h0EE0000)
     ) drva (
@@ -493,13 +500,13 @@ module layer2_c64scpu #(
         .snoop_tag(snp_tag), .snoop_request(snp_req), .snoop_rwn(snp_rwn), .snoop_addr(snp_addr),
         .snoop_be(snp_be), .snoop_wdata(snp_wdata), .snoop_rdata(snp_rdata), .snoop_rack(snp_rack),
         .snoop_rack_tag(snp_rack_tag), .snoop_dack_tag(snp_dack_tag),
-        .drive_stop(drv_c64_stop), .halt(drv_halt), .c64_reset_n(drv_c64_rst_n), .iec_reset_n(iec_rst_n_cpu),
-        .iec_atn_i(drv_atn_i), .iec_clk_i(drv_clk_i), .iec_data_i(drv_data_i),
-        .iec_clk_o(drva_clk_o), .iec_data_o(drva_data_o), .leds_n(drva_leds_n)
+        .drive_stop(drv_c64_stop), .halt(drv_halt), .c64_reset_n(drv_c64_rst_n), .iec_reset_n(drv_rst_n),
+        .iec_atn_i(drv_atn_i), .iec_clk_i(drv_clk_i), .iec_data_i(drv_data_i), .iec_srq_i(1'b1),
+        .iec_clk_o(drva_clk_o), .iec_data_o(drva_data_o), .iec_srq_o(), .leds_n(drva_leds_n)
     );
     drive_leds_map drv_led_map (.drv_leds_n(drva_leds_n), .drive_leds_n(drive_leds_n));
     // the GCR codec the app's disk image code uses (0x10060500)
-    c64u_gcr_l2 gcr (
+    cbm_gcr_l2 gcr (
         .clock(cpu_clk), .reset(cpu_rst),
         .gcr_io_read(gcr_io_rd), .gcr_io_write(gcr_io_wr), .gcr_io_addr(gcr_io_addr), .gcr_io_wdata(gcr_io_wdata),
         .gcr_io_rdata(gcr_io_rdata), .gcr_io_ack(gcr_io_ack), .gcr_io_nc(k_gcr_io_nc)
@@ -656,7 +663,7 @@ module layer2_c64scpu #(
         .cart_ee_wdata(cart_ee_wdata), .cart_ee_rdata(cart_ee_rdata),
         .dma_req(dma_cyc_req), .dma_addr(dma_cyc_addr), .dma_we(dma_cyc_we), .dma_wdata(dma_cyc_wdata),
         .dma_done(dma_cyc_done), .dma_rdata(dma_cyc_rdata), .ultimax(app_s2[5]),
-        .pix_color(pix_color), .pix_x(pix_x), .pix_y(pix_y), .leds(c64_leds),
+        .pix_color(pix_color), .pix_x(pix_x), .pix_y(pix_y), .leds(c64_leds), .machine_rst(machine_rst),
         .keys(keys_m), .joy1(joy_a), .joy2(joy_b), .restore(c64_restore), .freeze_btn(c64_freeze),
         .iec_atn_o(c64_atn_o), .iec_clk_o(c64_clk_o), .iec_data_o(c64_data_o),
         .iec_atn_i(c64_atn_i), .iec_clk_i(c64_clk_i), .iec_data_i(c64_data_i),

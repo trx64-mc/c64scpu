@@ -66,10 +66,11 @@ set core_synth [list -include_dirs [list $core $kawari $core/c64_redip_sid/reDIP
   -verilog_define SID_REDIP -verilog_define NO_TURBO -verilog_define NO_REU]
 puts "=== c64scpu core"
 set gdir $c64u/gideon
-set g_names { io_bus_pkg.vhd io_bus_splitter.vhd c1541_timing.vhd pkg_6502_defs.vhd pkg_6502_decode.vhd proc_control.vhd bit_cpx_cpy.vhd shifter.vhd alu.vhd implied.vhd data_oper.vhd proc_registers.vhd proc_interrupt.vhd proc_core.vhd cpu6502.vhd via6522.vhd cia_pkg.vhd cia_timer.vhd tl_string_util_pkg.vhd cia_registers.vhd sync_fifo.vhd stepper.vhd mem_bus_pkg.vhd wd177x.vhd mm_drive_cpu.vhd noise_generator.vhd floppy_stream.vhd pseudo_dpram_8x32.vhd endianness_pkg.vhd floppy_param_mem.vhd floppy_mem.vhd floppy.vhd floppy_sound.vhd c1541_pkg.vhd drive_registers.vhd mem_bus_arbiter_pri.vhd mem_to_mem32.vhd mm_drive.vhd bin2gcr.vhd gcr2bin.vhd gcr_codec.vhd tape_speed_control.vhd c2n_playback_io.vhd spike_filter.vhd c2n_record.vhd dpram.vhd slot_bus_pkg.vhd command_if_pkg.vhd command_protocol.vhd command_interface.vhd synchronizer_gzw.vhd io_bus_bridge2.vhd  }
+# the drive (T332: cores/common/cbm_drive) comes with the host's list, mono/host/gideon_vhdl.tcl
+set g_names { io_bus_pkg.vhd io_bus_splitter.vhd c1541_timing.vhd pkg_6502_defs.vhd pkg_6502_decode.vhd proc_control.vhd bit_cpx_cpy.vhd shifter.vhd alu.vhd implied.vhd data_oper.vhd proc_registers.vhd proc_interrupt.vhd proc_core.vhd cpu6502.vhd via6522.vhd sync_fifo.vhd mem_bus_pkg.vhd noise_generator.vhd floppy_stream.vhd pseudo_dpram_8x32.vhd endianness_pkg.vhd floppy_param_mem.vhd floppy_mem.vhd floppy.vhd floppy_sound.vhd c1541_pkg.vhd mem_bus_arbiter_pri.vhd mem_to_mem32.vhd bin2gcr.vhd gcr2bin.vhd gcr_codec.vhd tape_speed_control.vhd c2n_playback_io.vhd spike_filter.vhd c2n_record.vhd dpram.vhd slot_bus_pkg.vhd command_if_pkg.vhd command_protocol.vhd command_interface.vhd synchronizer_gzw.vhd io_bus_bridge2.vhd }
 set g_files {}
 foreach n $g_names { lappend g_files $gdir/$n }
-lappend g_files $gdir/c64u_pseudo_dpram_8x32_x7.vhd $gdir/c64u_drive_mem.vhd $gdir/uci_unit_c64u.vhd $gdir/c64u_l2.vhd
+lappend g_files $gdir/c64u_pseudo_dpram_8x32_x7.vhd $gdir/uci_unit_c64u.vhd $gdir/c64u_l2.vhd
 set l2_v [list $c64scpu/layer2_c64scpu.v ../cores/c1541/drive_leds_map.v $c64u/c64u_io.v $c64u/c64u_sys.v $c64u/cart_fill_c64u.v \
   $c64u/dma_win_c64u.v $c64u/iec_bus_c64u.v $c64u/sid_sock_audio_c64u.v $c64scpu/dma_win_c64scpu.v $c64scpu/c64scpu_ddrx.v $c64scpu/c64scpu_regs.v $c64scpu/c64scpu_joyswap.v \
   ../cores/c64u/pot_port.v]

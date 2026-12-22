@@ -3,4 +3,5 @@ id           = "c64scpu"
 name         = "C64 with SuperCPU"
 version      = "0.4.0"
 experimental = false
+layer2_extra = ["IEC_RESET_O"]
 icon         = "logo/icon.rgb565"

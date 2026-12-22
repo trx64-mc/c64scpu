@@ -3,7 +3,7 @@
 // BASIC, KERNAL and character ROM, and optionally the 1541 and 1581 drive ROMs and a JiffyDOS ROM of each. The register page is c64scpu_regs.h (the contract is
 // in spec T182 section 3); the gateware side is cores/c64scpu/c64scpu_regs.v.
 // Settings: the speed switch (20 MHz / 1 MHz, the cartridge's switch, D4), JiffyDOS (the switch bit the SuperCPU ROM reads, and the JiffyDOS ROM in
-// drive A when it was supplied, D5), the joystick ports, the System Mode. Drive A is the cbm1541 library with the 1541 and the 1581 (T182 D17, as the C128's).
+// drive A when it was supplied, D5), the joystick ports, the System Mode. Drive A is the cbm1541 library with the 1541, the 1571 and the 1581 (T182 D17, T332).
 // Programs: Load and Load + run of a .prg / .p00 of the stick (T217); Run Disk and the inner Mount & Run / Real Run run or type at READY (T206). No REU (T310 D3, T182 D18: a SuperCPU has none).
 // The cartridge (T310 D5, D7): a .crt runs behind the 65816 through the library c64cart (Run cartridge, Remove, Save cartridge, Save Changed Cartridge), and a real
 // cartridge in the C64U's port has the bus while no .crt runs (the C64 core's "Auto" bus setup, at every reset).
@@ -94,7 +94,7 @@ static const int16_t filter_offset[FILTER_CUSTOM] = { -780, -780, -405, 0, 400, 
     { "SID " #n " 6581 Base", sid_base_names, 512, SID_BASE_DEF, WHEN_LIVE, "c64scpu.set_base" #n, 0, 0, "audio", 0, 0, "reDIP:SID " #n " 6581 base" }, \
     { "SID " #n " 6581 Offset", sid_offset_names, 2048, SID_OFFSET_DEF - SID_OFFSET_MIN, WHEN_LIVE, "c64scpu.set_offset" #n, 0, SID_OFFSET_MIN, "audio", 0, 0, "reDIP:SID " #n " 6581 offset" },
 
-static const Setting settings[17 + CBM1541_NSETTINGS] = {
+static const Setting settings[17 + CBM1541_NSETTINGS + CBM_MODEL_NSETTINGS] = {
     { KEY_SPEED, speed_names, 2, 0, WHEN_LIVE, "c64scpu.set_speed", 0 },
     { KEY_JIFFY, jiffy_names, 2, 0, WHEN_LIVE, "c64scpu.set_jiffy", 0 },
     { "Joystick ports", joy_names, 2, 0, WHEN_LIVE, "c64scpu.set_joy", 0, 0, "input" },
@@ -108,6 +108,7 @@ static const Setting settings[17 + CBM1541_NSETTINGS] = {
     SID_FILTER_ROWS(2)
     { KEY_CIA, cia_names, 2, 1, WHEN_LIVE, "c64scpu.set_cia", 0 },
     { "Save Changed Cartridge", wb_names, 3, 1, WHEN_LIVE, "writeback.mode", 0 },    // T310 D5: the flash write-back of a .crt (EasyFlash, GMod2 ...), as the C64 core's row
+    CBM_MODEL_SETTING,
     CBM1541_SETTINGS,
 };
 
@@ -358,7 +359,7 @@ static const ArgSpec path_arg[] = { ARG_PATH("path") };
 
 // The names of the C64 ROMs are those of the C64 core's set (Gideon's /flash/roms first); the SuperCPU ROM's are the coordinator's reading of what
 // VICE and the dumps call it (T182 T7).
-static const RomSpec roms[8] = {
+static const RomSpec roms[9] = {
     { "SuperCPU ROM", { "scpu64.rom", "scpu.rom", "supercpu.rom", "scpu64-v2.04.rom", "scpu64", 0 }, { 131072, 65536, 262144 }, true, scpu_rom_check, "c64scpu.put_srom" },
     { "BASIC", { "basic-901226-01.bin", "basic.bin", "basic.901226-01", "basic.901226-01.bin", "basic.rom", 0 }, { SCPU_BASIC_BYTES, 0 }, true, 0, "c64scpu.put_basic" },
     { "KERNAL", { "kernal-901227-03.bin", "kernal.bin", "kernal.901227-03", "kernal.901227-03.bin", "kernal.rom", 0 }, { SCPU_KERNAL_BYTES, 0 }, true, 0, "c64scpu.put_kernal" },
@@ -370,6 +371,7 @@ static const RomSpec roms[8] = {
     { "1581 drive", { "1581.rom", "1581.bin", "dos1581.rom", "dos1581-318045-02.bin", 0 }, { 32768, 0 }, false, 0, "c64scpu.put_drive_rom1581", 0 },
     { "JiffyDOS 1581 ROM", { "jiffydos-1581.bin", "jiffydos1581.bin", "jiffydos_1581.bin", "jiffydos-1581.rom", 0 },
       { 32768, 0 }, false, 0, "c64scpu.put_jiffy_rom1581" },
+    CBM1571_ROM,
 };
 
 // ---- the cartridge (T310 D5, D7) -----------------------------------------------------------------------------------------------
@@ -534,27 +536,29 @@ static const FileAction prg_actions[] = {
 static const FileAction crt_actions[] = {
     { "Run cartridge", "c64scpu.run_crt", file_bind, 1, true, 0, 0 },
 };
-static const FileType filetypes[7] = {
+static const FileType filetypes[7 + CBM1571_NFILETYPES] = {
     { ".rom", rom_actions, 1, 0, 0, 0 },
     { ".prg", prg_actions, 2, 0, 0, 0 },
     { ".p00", prg_actions, 2, 0, 0, 0 },
     { ".d64", c1541_d64_actions, 5, ".prg", c1541_inner_actions, 2 },     // the files inside: Mount & Run (run_op) and Real Run (type_op)
     { ".g64", c1541_g64_actions, 4, 0, 0, 0 },
+    CBM1571_FILETYPES,
     { ".d81", c1581_disk_actions, 4, ".prg", c1541_inner_actions, 2 },
     { ".crt", crt_actions, 1, 0, 0, 0 },
 };
 
 static const OpBind name_bind[] = { B_TEXT("name") };
-static const Task tasks[3 + CBM1541_NTASKS + CBM1581_NTASKS] = {
+static const Task tasks[3 + CBM1541_NTASKS + CBM1571_NTASKS + CBM1581_NTASKS] = {
     { "Reset", "machine.cold_reset", 0, 0, true },
     { "Reload ROMs, reset", "machine.reload_roms", 0, 0, true },
     CBM1541_TASKS,
+    CBM1571_TASKS,
     CBM1581_TASKS,
     { "Save cartridge", "c64scpu.save_cart", name_bind, 1, false, "Name of the cartridge file", "c64scpu.suggest.cart" },   // T310 D5: the image as it is now, a .crt
 };
 
 static const MediaSlot media[] = {
-    CBM1541_1581_MEDIA,
+    CBM_DRIVES_MEDIA,
     { "Cartridge", "c64scpu.cartridge", "c64scpu.remove_cart", 0, 0, 0, ".crt", "Run cartridge", 0, "Save cartridge", true, 0 },   // T310 D5: Remove cold-starts the machine
 };
 
@@ -639,10 +643,10 @@ const CoreDesc c64scpu_desc = {
     "c64scpu",
     "C64SCPU Settings",
     1,
-    roms, 8,
-    settings, 17 + CBM1541_NSETTINGS,
-    tasks, 3 + CBM1541_NTASKS + CBM1581_NTASKS,
-    filetypes, 7,
+    roms, 9,
+    settings, 17 + CBM1541_NSETTINGS + CBM_MODEL_NSETTINGS,
+    tasks, 3 + CBM1541_NTASKS + CBM1571_NTASKS + CBM1581_NTASKS,
+    filetypes, 7 + CBM1571_NFILETYPES,
     media, 2,
     // the picture goes through the host's scaler (the VIC-II), as the C64's: no buffers, no registers
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },

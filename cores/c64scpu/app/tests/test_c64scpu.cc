@@ -256,7 +256,7 @@ int main()
         CHECK_STR(c64scpu_desc.cor_name, "C64 with SuperCPU");
         CHECK_STR(c64scpu_desc.folder, "c64scpu");
         CHECK(desc_has_capability(&c64scpu_desc, "drive_a"));
-        CHECK_EQ(c64scpu_desc.nroms, 8);
+        CHECK_EQ(c64scpu_desc.nroms, 9);
         CHECK_STR(c64scpu_desc.roms[0].role, "SuperCPU ROM");
         CHECK(c64scpu_desc.roms[0].required);
         CHECK(c64scpu_desc.roms[0].check != 0);
@@ -529,6 +529,25 @@ int main()
         OpIn m1[3] = { in_str("slot", "iec:drive_a"), in_str("path", "/usb0/a.d81"), in_str("mode", "rw") };
         CHECK_EQ(ops_call(&r.c, "drive.mount", m1, 3, &res), OPE_OK);
         CHECK(r.io.dm.rom() == s81);                                     // the .d81 mount switches the drive to the 1581 and its ROM
+        // T332 S4 (#452): the 1571 with its own ROM; a .d71 brings it, Auto goes back to the 1541 with the eject, "Drive model" 1571 keeps it
+        Bytes s71 = pattern(9, 32768);
+        Rig d;
+        d.all();
+        d.io.dm.multi = d.io.dm.has1571 = true;
+        d.fs.put(OWN "1541.rom", pattern(5, 32768));
+        d.fs.put(OWN "dos1571-310654-05.bin", s71);
+        d.fs.put("/usb0/a.d71", Bytes(349696, 0));
+        CHECK(d.boot());
+        CHECK_STR(ops_state(&d.c, "hw.drive_a"), "1541");
+        OpIn m2[3] = { in_str("slot", "iec:drive_a"), in_str("path", "/usb0/a.d71"), in_str("mode", "rw") };
+        CHECK_EQ(ops_call(&d.c, "drive.mount", m2, 3, &res), OPE_OK);
+        CHECK_STR(ops_state(&d.c, "hw.drive_a"), "1571");
+        CHECK(d.io.dm.rom() == s71);
+        CHECK_EQ(ops_call(&d.c, "drive.eject", m2, 1, &res), OPE_OK);
+        CHECK_STR(ops_state(&d.c, "hw.drive_a"), "1541");
+        OpIn mo = in_int("value", 2);
+        CHECK_EQ(ops_call(&d.c, "drive.set_model", &mo, 1, &res), OPE_OK);
+        CHECK_STR(ops_state(&d.c, "hw.drive_a"), "1571");
         Rig q;
         q.all();
         q.fs.put(OWN "1581.rom", pattern(11, 16384));                    // a 16 KiB file is no 1581 ROM
