@@ -1,7 +1,7 @@
 # The core's descriptor. Moved from TRX64U-MultiCore (PROVENANCE.md). The gateware's build variant is in build.tcl, not here.
 id           = "c64scpu"
 name         = "C64 with SuperCPU"
-version      = "0.4.0"
+version      = "0.5.0"
 experimental = false
 layer2_extra = ["IEC_RESET_O"]
 icon         = "logo/icon.rgb565"

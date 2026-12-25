@@ -4,7 +4,7 @@ A Commodore 64 with a SuperCPU for TRX64U MultiCore on the C64 Ultimate and the 
 
 | Core | Folder | Version |
 |---|---|---|
-| C64 with SuperCPU | `cores/c64scpu/` | 0.4.0 |
+| C64 with SuperCPU | `cores/c64scpu/` | 0.5.0 |
 
 Each core is a large core: its own bitstream, its own `.cor`, its own app. State in the registry: maintained.
 
