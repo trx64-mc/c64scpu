@@ -1,14 +1,20 @@
 # C64 with SuperCPU
 
-A Commodore 64 with a SuperCPU for TRX64U MultiCore on the C64 Ultimate and the Ultimate 64 Elite II (XC7A50T).
+A Commodore 64 with a SuperCPU for TRX64U MultiCore on the C64 Ultimate and the Ultimate 64 Elite II (XC7A50T or XC7A100T).
 
 | Core | Folder | Version |
 |---|---|---|
-| C64 with SuperCPU | `cores/c64scpu/` | 0.5.0 |
+| C64 with SuperCPU | `cores/c64scpu/` | 0.6.0 |
 
 Each core is a large core: its own bitstream, its own `.cor`, its own app. State in the registry: maintained.
 
 A C64 with a 65C816 accelerator in the way of CMD's SuperCPU, two SIDs, drive A as a 1541, 1571 or 1581 and a REU. The picture goes to HDMI and to the A/V port.
+
+## New in 0.6.0
+
+- **For both FPGAs**: a release holds one file for a board with the XC7A50T (`c64scpu.cor`) and one for a board with the XC7A100T (`c64scpu_100T.cor`), with the same version. F8 System of host 0.4.0 shows the board's FPGA. On the card the name is always `c64scpu.cor`.
+- **`Reset` and `Restart Core`** are the first two rows of F1. `Reset` resets the machine. `Restart Core` starts the core completely new, as from the host's menu: the core, the ROMs and the settings. The files in the media slots stay in. This needs MultiCore 0.4.0; an older host loads the ROMs again and resets the machine. The rows `Reload ROMs, reset` and `Restart core` in F8 are gone.
+- **A new browser asks at the board**: the screen shows a question with a code, and RETURN allows it. One permission is good for the host and for all cores that have this change.
 
 ## ROMs
 
