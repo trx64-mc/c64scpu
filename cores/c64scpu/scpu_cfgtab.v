@@ -17,9 +17,9 @@ module scpu_area (input wire [7:0] page, output reg [3:0] area);
   end
 endmodule
 
-// a = {area, index}; q is the class one clock later (block ROM)
+// a = {area, index}; q is the class one clock later: a LUT ROM in front of the output register q (T248; it was a block RAM)
 module scpu_cfgtab (input wire clk, input wire [11:0] a, output reg [3:0] q);
-  (* rom_style = "block" *) reg [3:0] t [0:4095];
+  (* rom_style = "distributed" *) reg [3:0] t [0:4095];
   integer i;
   initial begin
     for (i = 0; i < 4096; i = i + 1) t[i] = 4'd0;

@@ -69,6 +69,6 @@ verilator --binary --timing -j ${JOBS:-2} -O1 --x-assign 0 --x-initial 0 $vdefs 
   -Wno-fatal -Wno-lint -Wno-style -Wno-WIDTH -Wno-PROCASSWIRE -Wno-TIMESCALEMOD \
   --top-module tb_c64scpu -I$C -I$K -I$X -I$C/c64_redip_sid/reDIP-SID/gateware -I$U -I$X/sim \
   --Mdir "$out/obj" -o tb_c64scpu \
-  $C/vicii_kawari.vh $K/common.vh -f "$out/gen/files.f" $X/sim/tb_c64scpu.v $root/cores/nes/sim/ddr2c_model.v "$@" > "$out/verilator.log" 2>&1 \
+  $C/vicii_kawari.vh $K/common.vh -f "$out/gen/files.f" $X/sim/tb_c64scpu.v $X/sim/ddr2c_model.v "$@" > "$out/verilator.log" 2>&1 \
   || { tail -40 "$out/verilator.log"; echo "FAIL build"; exit 1; }
 echo "built $out/obj/tb_c64scpu"
