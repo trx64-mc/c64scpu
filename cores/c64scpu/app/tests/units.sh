@@ -29,7 +29,7 @@ c64scpuapp run c64scpu_sid test_c64scpu_sid.cc $C64SCPUD
 c64scpuapp run c64scpu_usbmouse test_usbmouse.cc $C64SCPUD
 # T239.5 D13: every key of its menu against its golden (c64scpu_keywalk: golden/keywalk_c64scpu.txt, ids_c64scpu.txt) and its declaration over the API (c64scpu_uicover), TEST_APP_C64SCPU
 c64scpuapp run c64scpu_keywalk test_keywalk.cc libfiles.cc instfiles.cc instcore.cc $C64SCPUD
-c64scpuapp run c64scpu_uicover test_uicover.cc uiapp.cc libfiles.cc $SVC $C64SCPUD
+c64scpuapp run c64scpu_uicover test_uicover.cc uiapp.cc appdlg.cc libfiles.cc $SVC $C64SCPUD
 # the C64SCPU's rows of the host's ROM table: gen_romreq built as the C64SCPU's app, its rows in the host's table
 t_romreq_c64scpu() {
   local INC=("${INC_C64SCPU[@]}") CORE_TESTS="$TESTS_C64SCPU" APPLIB="$C64SCPULIB"
