@@ -79,6 +79,11 @@ sizes = [131072, 65536, 262144]
 required = true
 check = true
 put_op = "c64scpu.put_srom"
+sha1 = [
+    "6aa529a7b1b6de53e8979e407a77b4d5657727f5 2.04",
+    "3422a7735f0f959d990ab39512d8815a5d8eab7a 1.4",
+    "f5b6da17ee8206ff0d2258e1d6e8b798147c2650 VICE scpu64",
+]
 
 [[rom]]
 role = "BASIC"
@@ -86,6 +91,9 @@ names = ["basic-901226-01.bin", "basic.bin", "basic.901226-01", "basic.901226-01
 sizes = [8192]
 required = true
 put_op = "c64scpu.put_basic"
+sha1 = [
+    "79015323128650c742a3694c9429aa91f355905e 901226-01",
+]
 
 [[rom]]
 role = "KERNAL"
@@ -93,6 +101,11 @@ names = ["kernal-901227-03.bin", "kernal.bin", "kernal.901227-03", "kernal.90122
 sizes = [8192]
 required = true
 put_op = "c64scpu.put_kernal"
+sha1 = [
+    "1d503e56df85a62fee696e7618dc5b4e781df1bb 901227-03",
+    "0e2e4ee3f2d41f00bed72f9ab588b83e306fdb13 901227-02",
+    "87cc04d61fc748b82df09856847bb5c2754a2033 901227-01",
+]
 
 [[rom]]
 role = "CHAR"
@@ -100,6 +113,9 @@ names = ["chargen-901225-01.bin", "chars.bin", "characters.901225-01", "characte
 sizes = [4096]
 required = true
 put_op = "c64scpu.put_char"
+sha1 = [
+    "adc7c31e18c7c7413d54802ef2f4193da14711aa 901225-01",
+]
 
 [[rom]]
 role = "1541 drive"
@@ -107,30 +123,51 @@ names = ["1541.rom", "1541.bin", "1541-ii.bin", "1541-ii.rom", "1541ii.rom", "15
 sizes = [16384, 32768]
 shared = true
 put_op = "c64scpu.put_drive_rom"
+sha1 = [
+    "ab16f56989b27d89babe5f89c5a8cb3da71a82f0 325302-01+901229-05",
+    "d3b78c3dbac55f5199f33f3fe0036439811f7fb3 251968-03 1541-II",
+    "38a7a489c7bbc8661cf63476bf1eb07b38b1c704 251968-02 1541C",
+    "8e893932de8cce244117fcea4c46b7c39c6a7765 251968-01 1541C",
+]
 
 [[rom]]
 role = "JiffyDOS 1541 ROM"
 names = ["jiffydos-1541.bin", "jiffydos1541.bin", "jiffydos_1541.bin", "jiffydos-1541-ii.bin", "jiffydos1541-ii.bin", "jiffydos.bin"]
 sizes = [16384, 32768]
 put_op = "c64scpu.put_jiffy_rom"
+sha1 = [
+    "b1a5b826304d3df2a27d7163c6a81a532e040d32 JiffyDOS 6.01 1541-II",
+    "36ccb9ff60328c4460b68522443ecdb7f002a234 JiffyDOS 6.01 SX-64",
+]
 
 [[rom]]
 role = "1581 drive"
 names = ["1581.rom", "1581.bin", "dos1581.rom", "dos1581-318045-02.bin"]
 sizes = [32768]
 put_op = "c64scpu.put_drive_rom1581"
+sha1 = [
+    "01228eae6f066bd9b7b2b6a7fa3f667e41dad393 318045-02",
+    "3fc088349ab83e8f5948b7670c866a3c954e6164 318045-01",
+]
 
 [[rom]]
 role = "JiffyDOS 1581 ROM"
 names = ["jiffydos-1581.bin", "jiffydos1581.bin", "jiffydos_1581.bin", "jiffydos-1581.rom"]
 sizes = [32768]
 put_op = "c64scpu.put_jiffy_rom1581"
+sha1 = [
+    "65bbf2be7bcd5bdcbff609d6c66471ffb9d04bfe JiffyDOS 6.01 1581",
+]
 
 [[rom]]
 role = "1571 drive"
 names = ["1571.rom", "1571.bin", "dos1571.rom", "dos1571", "dos1571-318047-02.bin", "dos1571-310654-05.bin", "1571.310654-05.bin", "dos1571-310654-03.bin"]
 sizes = [32768]
 put_op = "drive.put_rom1571"
+sha1 = [
+    "f1be619c106641a685f6609e4d43d6fc9eac1e70 310654-05",
+    "e649ef4419d65829d2afd65e07d31f3ce147d6eb 310654-03",
+]
 
 # ---- settings
 [[core_setting]]
