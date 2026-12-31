@@ -4,11 +4,19 @@ A Commodore 64 with a SuperCPU for TRX64U MultiCore on the C64 Ultimate and the 
 
 | Core | Folder | Version |
 |---|---|---|
-| C64 with SuperCPU | `cores/c64scpu/` | 0.6.0 |
+| C64 with SuperCPU | `cores/c64scpu/` | 0.7.0 |
 
 Each core is a large core: its own bitstream, its own `.cor`, its own app. State in the registry: maintained.
 
 A C64 with a 65C816 accelerator in the way of CMD's SuperCPU, two SIDs, drive A as a 1541, 1571 or 1581 and a REU. The picture goes to HDMI and to the A/V port.
+
+## New in 0.7.0
+
+- **The LEDs of the case** show what you choose in the host's F8 (MultiCore 0.4.1). For this core the drive lamp is drive A.
+- **Sound on the optical S/PDIF output.**
+- **A steadier picture for capture devices**: the sync of the picture is corrected. The pause after a change of the picture and the time of the question follow the host's `Sync pause` and `Confirm time` (MultiCore 0.4.1).
+- **Known ROM dumps are recognised** by their checksum: the menu can name the version of a ROM file, and the host's ROM import finds a known dump under another name. Any other file is taken as before.
+- Built with SDK 0.11.0.
 
 ## New in 0.6.0
 
